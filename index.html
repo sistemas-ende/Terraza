@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraza Condesa · Centro nocturno en San Luis Potosí</title>
+<meta name="description" content="Terraza Condesa, centro nocturno en San Luis Potosí: buena música, tragos, servicio de botella y una terraza con ambiente para celebrar en grande.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tilt+Neon&family=DotGothic16&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<!--
+  TERRAZA CONDESA — página de la marca (terrazacondesa.grupoende.mx)
+  Para editar, busca "TODO" en este archivo:
+   · WhatsApp: cambia 524440000000 por el número real (en los enlaces wa.me y en la variable WHATSAPP del <script>)
+   · Ubicación: dirección, horario y teléfono en el póster (<article class="poster">)
+   · La barra: cuando tengas la carta de bebidas, va en la sección BARRA (ver comentario)
+   · Redes: agrega Instagram/Facebook en el footer
+   · Fotos: están en assets/fotos/. Para cambiar una, sube otra con el mismo nombre.
+  Antes de publicar, borra los textos "por confirmar".
+-->
+<style>
+/* ===== Terraza Condesa — paleta oficial =====
+   #000000 negro · #002d30 petróleo · #004b2a verde · #ce1818 rojo · #f8f4e4 crema · #d9e076 lima
+   Personalidad: antro con terraza. Foto de la terraza a pantalla completa con letrero de neón que se enciende,
+   pulsera de acceso, marquesina de LEDs, setlist de la noche, póster de evento y fotomatón. */
+:root{
+  --negro:#000;
+  --petroleo:#002d30;
+  --verde:#004b2a;
+  --rojo:#ce1818;
+  --crema:#f8f4e4;
+  --lima:#d9e076;
+  --tenue:rgba(248,244,228,.66);
+  --linea:rgba(248,244,228,.14);
+  --maxw:1220px;
+  --pad:clamp(20px,5vw,64px);
+  --display:"Bebas Neue","Oswald","Arial Narrow",Impact,sans-serif;
+  --neonf:"Tilt Neon","Bebas Neue",system-ui,sans-serif;
+  --led:"DotGothic16","Courier New",monospace;
+  --body:"DM Sans",system-ui,sans-serif;
+  --brillo-lima:0 0 3px #fff,0 0 10px rgba(217,224,118,.95),0 0 26px rgba(217,224,118,.7),0 0 60px rgba(217,224,118,.35);
+  --brillo-rojo:0 0 3px #ffd9d9,0 0 10px rgba(255,60,60,.95),0 0 26px rgba(206,24,24,.8),0 0 60px rgba(206,24,24,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;overflow-x:clip;background:var(--negro);color:var(--crema);font-family:var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--lima);color:var(--negro)}
+:focus-visible{outline:2px solid var(--lima);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.pendiente{opacity:.7;font-style:italic}
+.titulo{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;margin:0;font-size:clamp(52px,7.2vw,110px);letter-spacing:.01em}
+.etiqueta{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;font-family:var(--display);font-size:17px;letter-spacing:.3em;color:var(--lima)}
+.etiqueta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rojo);box-shadow:0 0 8px var(--rojo)}
+.neon{font-family:var(--neonf);font-weight:400;color:#fbffe0;text-shadow:var(--brillo-lima)}
+.neon--rojo{color:#ffe8e8;text-shadow:var(--brillo-rojo)}
+
+/* ---- botones ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;white-space:nowrap;
+  font-family:var(--display);font-size:21px;letter-spacing:.08em;line-height:1;border:2px solid var(--crema);transition:background .2s,color .2s,box-shadow .25s}
+.btn:hover{background:var(--crema);color:var(--negro)}
+.btn--rojo{background:var(--rojo);border-color:var(--rojo)}
+.btn--rojo:hover{background:var(--rojo);color:var(--crema);box-shadow:var(--brillo-rojo)}
+.btn--lima{background:var(--lima);border-color:var(--lima);color:var(--negro)}
+.btn--lima:hover{background:var(--lima);box-shadow:0 0 22px rgba(217,224,118,.7)}
+.btn svg{width:20px;height:20px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.nav__in{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav__logo img{height:42px;width:auto}
+.nav__links{display:flex;gap:30px}
+.nav__links a{font-family:var(--display);font-size:20px;letter-spacing:.14em;transition:color .2s,text-shadow .2s}
+.nav__links a:hover{color:var(--lima);text-shadow:0 0 12px rgba(217,224,118,.7)}
+.nav__burger{display:none;width:44px;height:44px;background:none;border:0;color:inherit;cursor:pointer}
+.nav .btn{min-height:44px;padding:0 20px;font-size:18px}
+@media(max-width:860px){
+  .nav__links{position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--negro);border-bottom:2px solid var(--rojo);
+    transform:translateY(-120%);transition:transform .3s;visibility:hidden}
+  .nav__links[data-open="true"]{transform:none;visibility:visible}
+  .nav__links a{padding:16px var(--pad);border-top:1px solid var(--linea);font-size:24px}
+  .nav__burger{display:inline-flex;align-items:center;justify-content:center}
+  .nav .btn{display:none}
+}
+
+/* ---------- HERO: letrero de neón (base; la portada final está al final del CSS: PORTADA A) ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:min(100svh,900px);padding-top:72px;overflow:hidden;
+  background:radial-gradient(70% 80% at 80% 50%,var(--petroleo),transparent 70%),var(--negro)}
+.hero__txt{position:relative;z-index:4;padding:48px var(--pad) 56px;padding-left:max(var(--pad),calc((100vw - var(--maxw))/2 + var(--pad)))}
+.letrero{margin:0;font-family:var(--neonf);font-weight:400;line-height:.98;font-size:clamp(64px,8.6vw,138px);letter-spacing:.01em}
+.letrero span{display:block}
+.letrero .l1{font-size:.5em;color:#ffe8e8;text-shadow:var(--brillo-rojo);animation:zumbido 4.6s 2s infinite}
+@keyframes zumbido{0%,90%,93%,100%{opacity:1}91%,94%{opacity:.45}}
+.letrero i{font-style:normal;color:#fbffe0;text-shadow:var(--brillo-lima)}
+/* las letras se encienden una por una (el JS agrega la clase .prendido) */
+.js .letrero i{color:rgba(217,224,118,.16);text-shadow:none;transition:color .08s,text-shadow .08s}
+.js .letrero.prendido i{color:#fbffe0;text-shadow:var(--brillo-lima);animation:prende .9s steps(1) both;animation-delay:var(--d)}
+.js .letrero.prendido i.falla{animation:prende .9s steps(1) both,falla 2.4s 1.8s infinite}
+.js .letrero i.chispa{opacity:.2}
+@keyframes prende{0%{color:rgba(217,224,118,.16);text-shadow:none}30%{color:#fbffe0;text-shadow:var(--brillo-lima)}45%{color:rgba(217,224,118,.16);text-shadow:none}60%,100%{color:#fbffe0;text-shadow:var(--brillo-lima)}}
+@keyframes falla{0%,70%,78%,86%,100%{opacity:1}74%,82%{opacity:.2}}
+.hero__frase{max-width:40ch;margin:26px 0 30px;font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:var(--tenue)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero__dato{display:flex;align-items:center;gap:26px;margin-top:42px;padding-top:30px;border-top:1px solid var(--linea)}
+/* pulsera de acceso */
+.pulsera{position:relative;flex:none;width:220px;height:46px;border-radius:8px;transform:rotate(-7deg);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 6px),var(--lima);color:var(--negro);
+  display:flex;align-items:center;gap:10px;padding:0 14px 0 50px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.pulsera::before{content:"";position:absolute;left:12px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--negro);box-shadow:inset 0 0 0 6px var(--lima),inset 0 0 0 8px var(--negro)}
+.pulsera::after{content:"";position:absolute;right:-34px;top:9px;width:42px;height:28px;border-radius:0 8px 8px 0;background:var(--lima);opacity:.6}
+.pulsera b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.06em;line-height:1}
+.pulsera small{font-family:var(--display);font-size:12px;letter-spacing:.2em;padding-left:10px;border-left:1.5px dashed rgba(0,0,0,.5);line-height:1.1}
+.hero__dato p{margin:0;color:var(--tenue);line-height:1.55;font-size:15px}
+.hero__dato strong{display:block;margin-bottom:4px;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.2vw,32px);letter-spacing:.04em;color:var(--crema);line-height:1}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero__txt{padding:40px var(--pad) 10px}
+  .pulsera{width:190px;padding-left:46px}.pulsera b{font-size:19px}
+}
+
+/* ---------- MARQUESINA DE LEDS ---------- */
+.marquesina{position:relative;background:linear-gradient(180deg,#151515,#070707 50%,#121212);border-block:4px solid #1d1d1d;box-shadow:inset 0 0 0 1px #000,0 0 0 1px #2a2a2a;overflow:hidden;white-space:nowrap}
+.marquesina::after{content:"";position:absolute;inset:0;pointer-events:none;  /* rejilla de LEDs */
+  background:radial-gradient(circle at center,transparent 1.3px,#0b0b0b 1.9px) 0 0/5px 5px}
+.marquesina__track{display:inline-flex;padding-block:16px;animation:corre 34s linear infinite;will-change:transform}
+.marquesina span{padding-right:70px;font-family:var(--led);font-size:clamp(30px,3.6vw,46px);letter-spacing:.06em;color:#ff3b3b;text-shadow:0 0 6px rgba(255,40,40,.9),0 0 16px rgba(206,24,24,.7)}
+.marquesina span:nth-child(3n+2){color:var(--lima);text-shadow:0 0 6px rgba(217,224,118,.9),0 0 16px rgba(217,224,118,.5)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ---------- NOSOTROS: el setlist de la noche ---------- */
+.setlist{padding:clamp(150px,15vw,210px) 0 clamp(70px,10vw,130px);
+  background:radial-gradient(42% 38% at 88% 18%,rgba(217,224,118,.17),transparent 70%),radial-gradient(60% 55% at 0% 100%,rgba(0,0,0,.5),transparent 70%),
+    linear-gradient(180deg,#00301b 0%,var(--verde) 28%,var(--verde) 70%,#003a20 100%)}
+.setlist__head{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:end;margin-bottom:46px}
+.setlist__head p{margin:0;max-width:46ch;color:var(--tenue);line-height:1.7;font-size:clamp(16px,1.25vw,18px)}
+.tracks{list-style:none;margin:0;padding:0;border-top:2px solid var(--crema);counter-reset:t}
+.track{position:relative;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:18px 10px;border-bottom:1px solid rgba(248,244,228,.28);
+  counter-increment:t;cursor:default;transition:background .25s,color .25s,padding .25s}
+.track::before{content:counter(t,decimal-leading-zero);font-family:var(--led);font-size:22px;color:var(--lima)}
+.track h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(34px,4.4vw,64px);line-height:.95;letter-spacing:.01em}
+.track p{margin:4px 0 0;color:var(--tenue);font-size:15px}
+.track__lado{font-family:var(--display);font-size:16px;letter-spacing:.24em;color:var(--lima);border:1px solid currentColor;border-radius:999px;padding:5px 12px}
+.track img{display:none}
+@media(hover:hover) and (min-width:861px){
+  .track:hover{background:var(--lima);color:var(--negro);padding-left:22px}
+  .track:hover::before,.track:hover .track__lado{color:var(--negro)}
+  .track:hover p{color:rgba(0,0,0,.7)}
+}
+/* foto que sigue al cursor (solo computadora) */
+.flotante{position:fixed;left:0;top:0;z-index:40;width:300px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%) rotate(-4deg) scale(.85);transition:opacity .25s,transform .25s;box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 3px var(--negro)}
+.flotante.ver{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}
+.flotante img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){
+  .setlist__head{grid-template-columns:minmax(0,1fr)}
+  .track{grid-template-columns:auto 1fr;gap:6px 14px;padding:14px 0}
+  .track::before{grid-row:1;align-self:start;padding-top:4px;font-size:18px}
+  .track__lado{display:none}
+  .track img{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:10px;margin-top:8px}
+  .flotante{display:none}
+}
+
+/* ---------- MENÚ: la barra ---------- */
+.barra{padding:clamp(70px,10vw,130px) 0;
+  background:radial-gradient(40% 50% at 78% 55%,rgba(206,24,24,.24),transparent 70%),radial-gradient(45% 55% at 12% 70%,rgba(0,75,42,.45),transparent 70%),var(--negro)}
+.botella{box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(248,244,228,.08),0 0 60px rgba(217,224,118,.12)}
+.barra__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.botella{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/4.4}
+.botella img{width:100%;height:100%;object-fit:cover}
+.botella::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 55%)}
+.botella figcaption{position:absolute;z-index:1;left:24px;right:24px;bottom:22px}
+.botella figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(40px,4vw,58px);line-height:.9}
+.botella figcaption span{color:var(--tenue)}
+.barra__txt p{margin:18px 0 0;max-width:44ch;color:var(--tenue);line-height:1.65;font-size:17px}
+.anuncio{margin-top:30px;padding:24px 26px;background:radial-gradient(80% 120% at 50% 0%,rgba(206,24,24,.18),transparent 70%);border:3px solid #ffd2d2;border-radius:16px;box-shadow:var(--brillo-rojo),inset 0 0 18px rgba(206,24,24,.6);text-align:center}
+.anuncio b{display:block;font-family:var(--neonf);font-weight:400;font-size:clamp(28px,3vw,40px);color:#ffe8e8;text-shadow:var(--brillo-rojo);line-height:1.1}
+.anuncio span{display:block;margin-top:8px;color:var(--tenue);font-size:14px}
+.barra__txt .btn{margin-top:26px}
+@media(max-width:860px){.barra__grid{grid-template-columns:minmax(0,1fr)}.botella{aspect-ratio:16/12}}
+
+/* ---------- UBICACIÓN: póster de evento ---------- */
+.ubicacion{padding:clamp(150px,15vw,210px) 0 clamp(70px,10vw,130px);overflow:hidden;
+  background:radial-gradient(38% 50% at 74% 58%,rgba(217,224,118,.14),transparent 70%),radial-gradient(70% 60% at 0% 0%,rgba(0,0,0,.45),transparent 70%),
+    linear-gradient(180deg,#004046,var(--petroleo) 34%,var(--petroleo) 75%,#00393c)}
+.ubicacion__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.ubicacion__txt p{margin:20px 0 0;max-width:40ch;color:var(--tenue);line-height:1.65;font-size:17px}
+.poster{position:relative;justify-self:center;width:min(100%,440px);background:var(--crema);color:var(--negro);padding:30px 28px 26px;transform:rotate(2.5deg);
+  box-shadow:18px 22px 0 var(--rojo)}
+.poster::before,.poster::after{content:"";position:absolute;top:-12px;width:90px;height:26px;background:rgba(217,224,118,.85)}   /* cinta adhesiva */
+.poster::before{left:-18px;transform:rotate(-30deg)}.poster::after{right:-18px;transform:rotate(30deg)}
+.poster__pre{font-family:var(--display);letter-spacing:.32em;font-size:15px;color:var(--rojo)}
+.poster h3{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(66px,7vw,96px);line-height:.82}
+.poster h3 span{display:block;color:var(--verde)}
+.poster__en{display:block;margin:12px 0 18px;padding:8px 0;border-block:3px solid var(--negro);font-family:var(--display);font-size:24px;letter-spacing:.14em;text-align:center}
+.poster dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 22px;font-size:15px;line-height:1.45}
+.poster dt{font-family:var(--display);font-size:17px;letter-spacing:.14em;color:var(--rojo)}
+.poster dd{margin:0}
+.poster .btn{width:100%;border-color:var(--negro);background:var(--negro);color:var(--crema)}
+.poster .btn:hover{box-shadow:0 0 0 3px var(--lima)}
+.poster__codigo{height:34px;margin-top:18px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px,#000 4px 7px,transparent 7px 9px,#000 9px 10px,transparent 10px 14px)}
+@media(max-width:860px){.ubicacion__grid{grid-template-columns:minmax(0,1fr)}.poster{width:min(92%,400px);box-shadow:12px 14px 0 var(--rojo)}}
+
+/* ---------- GALERÍA: tiras de fotomatón ---------- */
+.galeria{color:var(--negro);padding:clamp(70px,10vw,120px) 0;overflow:hidden;
+  background:radial-gradient(55% 70% at 68% 50%,#fffdf4,transparent 70%),radial-gradient(120% 90% at 50% 50%,var(--crema) 55%,#e6e0c8)}
+.tira{box-shadow:0 24px 50px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.12)}
+.galeria .etiqueta{color:var(--rojo)}
+.galeria__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:center}
+.galeria__txt p{margin:18px 0 0;max-width:36ch;color:#4a4840;line-height:1.6;font-size:17px}
+.tiras{display:flex;justify-content:center;gap:clamp(16px,3vw,40px);width:100%}
+.tira{width:clamp(150px,17vw,220px);background:#fff;padding:10px 10px 0;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .35s}
+.tira:nth-child(1){transform:rotate(-5deg)}
+.tira:nth-child(2){transform:rotate(4deg) translateY(36px)}
+.tira:hover{transform:rotate(0) scale(1.03)}
+.tira img{width:100%;aspect-ratio:1/0.92;object-fit:cover;margin-bottom:8px;filter:saturate(1.15) contrast(1.05)}
+.tira figcaption{padding:4px 0 12px;text-align:center;font-family:var(--display);font-size:15px;letter-spacing:.18em;color:var(--verde)}
+@media(max-width:860px){.galeria__grid{grid-template-columns:minmax(0,1fr)}.tiras{gap:14px}.tira{width:44%;padding:7px 7px 0}.tira img{margin-bottom:6px}.tira:nth-child(2){transform:rotate(4deg) translateY(24px)}}
+
+/* ---------- RESERVA: lista de invitados ---------- */
+.reserva{position:relative;padding:clamp(70px,10vw,130px) 0 clamp(80px,11vw,140px);overflow:hidden;
+  background:radial-gradient(50% 70% at 0% 0%,rgba(206,24,24,.3),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgba(0,75,42,.75),transparent 70%),var(--negro)}
+.reserva__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.reserva .titulo{font-size:clamp(60px,8vw,120px)}
+.reserva__txt p{margin:20px 0 0;max-width:40ch;color:var(--tenue);line-height:1.65;font-size:17px}
+.lista{position:relative;box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.2);background:var(--crema);color:var(--negro);border-radius:14px;padding:58px clamp(20px,3vw,34px) 28px;
+  background-image:repeating-linear-gradient(180deg,transparent 0 37px,rgba(0,75,42,.16) 37px 38px);background-position:0 46px}
+.lista::before{content:"";position:absolute;left:50%;top:-14px;width:130px;height:40px;margin-left:-65px;border-radius:10px;background:#2b2b2b;box-shadow:inset 0 -6px 0 #1a1a1a}  /* clip */
+.lista__tit{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 18px;padding-bottom:10px;border-bottom:3px solid var(--negro)}
+.lista__tit b{font-family:var(--display);font-weight:400;font-size:36px;letter-spacing:.06em;line-height:1}
+.lista__tit span{font-family:var(--display);font-size:15px;letter-spacing:.22em;color:var(--rojo)}
+.lista fieldset{border:0;margin:0 0 20px;padding:0}
+.lista legend,.lista label{display:block;margin-bottom:10px;font-family:var(--display);font-size:18px;letter-spacing:.16em;color:var(--verde)}
+.ocasiones{display:flex;flex-wrap:wrap;gap:8px}
+.ocasiones button{min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--negro);background:transparent;color:var(--negro);cursor:pointer;font:500 15px var(--body);transition:all .2s}
+.ocasiones button[aria-pressed="true"]{background:var(--negro);color:var(--lima)}
+.lista__fila{display:grid;grid-template-columns:auto 1fr;gap:18px;margin-bottom:24px}
+.contador{display:flex;align-items:center;border:1.5px solid var(--negro);border-radius:999px;height:50px;background:var(--crema)}
+.contador button{width:46px;height:100%;background:none;border:0;color:var(--negro);font-size:24px;cursor:pointer}
+.contador output{min-width:48px;text-align:center;font-family:var(--display);font-size:30px}
+.lista input[type="date"]{width:100%;height:50px;padding:0 16px;border-radius:999px;border:1.5px solid var(--negro);background:var(--crema);color:var(--negro);font:500 16px var(--body)}
+.lista .btn{width:100%;min-height:56px;font-size:22px;border-color:var(--negro);background:var(--rojo);color:var(--crema)}
+.lista .btn:hover{box-shadow:var(--brillo-rojo)}
+.lista__nota{margin:12px 0 0;font-size:13px;color:#5b5850;text-align:center}
+@media(max-width:860px){.reserva__grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.lista__fila{grid-template-columns:minmax(0,1fr)}.contador{justify-content:space-between}.lista .btn{font-size:19px;padding:0 12px}}
+
+/* ---------- FOOTER ---------- */
+.foot{padding:52px 0 26px;border-top:1px solid var(--linea)}
+.foot__in{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}
+.foot__in img{height:62px;width:auto}
+.foot__links{display:flex;gap:26px;flex-wrap:wrap}
+.foot__links a{font-family:var(--display);font-size:19px;letter-spacing:.14em;color:var(--tenue);min-height:44px;display:inline-flex;align-items:center}
+.foot__links a:hover{color:var(--lima)}
+.foot__legal{margin-top:30px;padding-top:20px;border-top:1px solid var(--linea);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--tenue)}
+
+@media(max-width:600px){.etiqueta{font-size:15px;letter-spacing:.2em}}
+/* ---------- PROFUNDIDAD: grano de foto nocturna, enredaderas y luz ---------- */
+body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* enredaderas: dos capas (atrás borrosa, al frente nítida) colgando de la orilla de arriba */
+.con-plantas{position:relative;isolation:isolate}
+.con-plantas > .wrap{position:relative;z-index:2}
+.plantas{position:absolute;left:0;right:0;top:0;height:190px;z-index:1;pointer-events:none}
+.plantas::before,.plantas::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-position:top left}
+.plantas::before{background-image:url(assets/deco/enredadera-verde-atras.svg);background-size:520px 150px;filter:blur(2.5px);opacity:.75;transform:translateX(-90px)}
+.plantas::after{background-image:url(assets/deco/enredadera-verde.svg);background-size:640px 190px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.plantas--petroleo::before{background-image:url(assets/deco/enredadera-petroleo-atras.svg)}
+.plantas--petroleo::after{background-image:url(assets/deco/enredadera-petroleo.svg)}
+.plantas--hero{left:auto;width:52%;top:72px;height:170px;z-index:3;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+@media(max-width:900px){.plantas{height:130px}.plantas::after{background-size:440px 130px}.plantas::before{background-size:360px 104px}.plantas--hero{width:100%;top:auto;bottom:0;height:0}}
+.titulo{text-shadow:0 8px 34px rgba(0,0,0,.45)}
+
+/* aparición suave al bajar */
+.js .sube{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .sube.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .sube{opacity:1;transform:none;transition:none}
+  .js .letrero.prendido i,.js .letrero.prendido i.falla,.letrero .l1{animation:none}
+}
+
+/* ===== PORTADA A: inmersiva ===== */
+.hero--a{display:block;position:relative;min-height:min(100svh,920px);padding-top:72px;background:var(--negro);overflow:hidden}
+/* la foto del letrero ocupa el lado derecho para que "Condesa está cabrón" quede libre del texto */
+.hero--a .hero__fondo{position:absolute;top:0;right:0;bottom:0;width:64%;height:100%;object-fit:cover;object-position:50% 46%;transform-origin:50% 46%;animation:respira 18s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero--a::after{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,var(--negro) 0%,var(--negro) 36%,rgba(0,0,0,.75) 43%,rgba(0,0,0,.3) 53%,rgba(0,0,0,.02) 66%,rgba(0,0,0,.25) 100%),
+  linear-gradient(0deg,rgba(0,0,0,.95) 0%,transparent 32%),linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 26%)}
+.hero--a .plantas--hero{left:0;width:100%;top:72px;-webkit-mask:none;mask:none;z-index:2}
+.hero--a .hero__txt{position:relative;z-index:3;min-height:calc(min(100svh,920px) - 72px);display:flex;flex-direction:column;justify-content:center;padding:150px var(--pad) 40px;
+  max-width:var(--maxw);margin:0 auto}
+.hero--a .letrero{font-size:clamp(54px,6vw,102px);line-height:.9}
+.hero--a .letrero .l1{display:block;font-family:var(--display);font-size:1em;color:var(--crema);text-shadow:0 6px 30px rgba(0,0,0,.6);animation:none;letter-spacing:.005em;line-height:.86}
+.hero--a .letrero .l2{display:block;white-space:nowrap;margin-top:-.02em}
+.hero--a .hero__frase{margin:18px 0 24px;max-width:38ch}
+.hero--a .hero__dato{max-width:470px;margin-top:30px;padding-top:24px}
+@media(max-width:900px){
+  .hero--a{min-height:0}
+  .hero--a .hero__txt{min-height:0;padding:calc(72px + 40svh) var(--pad) 34px}
+  .hero--a .hero__fondo{top:72px;bottom:auto;width:100%;height:56svh;object-position:48% 50%}
+  .hero--a::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,transparent 20%,transparent calc(72px + 30svh),rgba(0,0,0,.85) calc(72px + 46svh),var(--negro) calc(72px + 56svh))}
+  .hero--a .plantas--hero{height:130px}
+}
+@media (prefers-reduced-motion:reduce){.hero--a .hero__fondo{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="#inicio" aria-label="Terraza Condesa, inicio"><img src="assets/logo.png" width="248" height="98" alt="Terraza Condesa"></a>
+    <nav class="nav__links" id="navLinks" aria-label="Secciones">
+      <a href="#nosotros">La noche</a>
+      <a href="#barra">La barra</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#galeria">Galería</a>
+    </nav>
+    <a class="btn btn--rojo" href="#reserva">Reservar</a>
+    <button class="nav__burger" id="navBurger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--a" id="inicio">
+  <img class="hero__fondo" src="assets/fotos/letrero-condesa.jpg" width="1800" height="1200" alt="Letrero de neón «Condesa está cabrón» con la terraza llena">
+  <div class="plantas plantas--hero" aria-hidden="true"></div>
+  <div class="hero__txt">
+    <h1 class="letrero" id="letrero" aria-label="Aquí la noche se alarga">
+      <span class="l1" aria-hidden="true">Aquí la noche</span>
+      <span class="l2" aria-hidden="true"><i>s</i><i>e</i>&nbsp;<i>a</i><i class="falla">l</i><i>a</i><i>r</i><i>g</i><i>a</i></span>
+    </h1>
+    <p class="hero__frase">Buena música, tragos y una terraza con ambiente para celebrar en grande. Llega con tu grupo, pide tu botella y que la pista decida a qué hora te vas.</p>
+    <div class="hero__cta">
+      <a class="btn btn--rojo" href="#reserva">Reservar mesa</a>
+      <a class="btn" href="#nosotros">Ver la noche</a>
+    </div>
+    <div class="hero__dato">
+      <div class="pulsera" aria-hidden="true"><b>Condesa</b><small>Acceso<br>SLP</small></div>
+      <p><strong>Música, tragos y terraza</strong>Servicio de botella y celebraciones para tu grupo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Marquesina de LEDs: para cambiar las frases edita los <span> (van dos veces para que el giro no se corte) -->
+<div class="marquesina" aria-hidden="true"><div class="marquesina__track">
+  <span>LA NOCHE SE ALARGA</span><span>MÚSICA · TRAGOS · TERRAZA</span><span>SERVICIO DE BOTELLA</span><span>ARMA TU NOCHE</span>
+  <span>LA NOCHE SE ALARGA</span><span>MÚSICA · TRAGOS · TERRAZA</span><span>SERVICIO DE BOTELLA</span><span>ARMA TU NOCHE</span>
+</div></div>
+
+<!-- ============ NOSOTROS: el setlist de la noche ============ -->
+<!-- Cada momento es un <li class="track"> con su foto (data-foto); en computadora la foto sigue al cursor. -->
+<section class="setlist con-plantas" id="nosotros">
+  <div class="plantas" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="setlist__head sube">
+      <div>
+        <span class="etiqueta">La noche</span>
+        <h2 class="titulo">El setlist<br>de tu <span class="neon">noche</span></h2>
+      </div>
+      <p>Terraza Condesa es para las noches que se alargan: buena música, tragos y una terraza con ambiente para celebrar en grande. Así suele ir la noche.</p>
+    </div>
+    <ol class="tracks sube">
+      <li class="track" data-foto="assets/fotos/cabina.jpg">
+        <div><h3>Llegas a la terraza</h3><p>Plantas, luces y aire libre para arrancar.</p></div>
+        <span class="track__lado">Lado A</span>
+        <img src="assets/fotos/cabina.jpg" width="1400" height="934" alt="La terraza con luces y plantas" loading="lazy">
+      </li>
+      <li class="track" data-foto="assets/fotos/botella.jpg">
+        <div><h3>El primer brindis</h3><p>Tu botella en la mesa y el grupo completo.</p></div>
+        <span class="track__lado">Lado A</span>
+        <img src="assets/fotos/botella.jpg" width="1200" height="800" alt="Servicio de botella" loading="lazy">
+      </li>
+      <li class="track" data-foto="assets/fotos/pista.jpg">
+        <div><h3>Se prende la pista</h3><p>Sube la música y ya nadie se queda sentado.</p></div>
+        <span class="track__lado">Lado B</span>
+        <img src="assets/fotos/pista.jpg" width="1200" height="800" alt="Gente bailando en la pista" loading="lazy">
+      </li>
+      <li class="track" data-foto="assets/fotos/bengalas.jpg">
+        <div><h3>Llegan las bengalas</h3><p>Cumpleaños, despedidas o porque sí.</p></div>
+        <span class="track__lado">Lado B</span>
+        <img src="assets/fotos/bengalas.jpg" width="1200" height="800" alt="Botellas con bengalas" loading="lazy">
+      </li>
+      <li class="track" data-foto="assets/fotos/barra.jpg">
+        <div><h3>La última en la barra</h3><p>Una más antes de irte… o dos.</p></div>
+        <span class="track__lado">Bonus</span>
+        <img src="assets/fotos/barra.jpg" width="1200" height="960" alt="La barra con el letrero de neón" loading="lazy">
+      </li>
+    </ol>
+  </div>
+  <div class="flotante" id="flotante" aria-hidden="true"><img src="assets/fotos/cabina.jpg" alt=""></div>
+</section>
+
+<!-- ============ MENÚ: LA BARRA ============ -->
+<!-- TODO: carta de bebidas. Cuando la tengas, va en lugar de <div class="anuncio"> (pásala y se arma como en Carbón). -->
+<section class="barra" id="barra">
+  <div class="wrap barra__grid">
+    <figure class="botella sube">
+      <img src="assets/fotos/botella.jpg" width="1200" height="800" alt="Servicio de botella con hielo y refrescos" loading="lazy">
+      <figcaption><b>Servicio de botella</b><span>Pide tu botella para la mesa y arma la noche con tu grupo.</span></figcaption>
+    </figure>
+    <div class="barra__txt sube">
+      <span class="etiqueta">La barra</span>
+      <h2 class="titulo">Pide la<br><span class="neon neon--rojo">siguiente</span></h2>
+      <p>Tragos en la barra para empezar la noche y servicio de botella para la mesa.</p>
+      <div class="anuncio"><b>Carta de bebidas</b><span class="pendiente">Tragos y precios por confirmar</span></div>
+      <a class="btn" href="#reserva">Reserva tu mesa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN: póster ============ -->
+<!-- TODO: dirección, horario y teléfono (en el póster). -->
+<section class="ubicacion con-plantas" id="ubicacion">
+  <div class="plantas plantas--petroleo" aria-hidden="true"></div>
+  <div class="wrap ubicacion__grid">
+    <div class="ubicacion__txt sube">
+      <span class="etiqueta">Ubicación</span>
+      <h2 class="titulo">Nos vemos<br>en <span class="neon">SLP</span></h2>
+      <p>Una terraza en San Luis Potosí para empezar temprano o llegar tarde. Revisa el horario antes de venir y aparta tu mesa si vienes en grupo.</p>
+    </div>
+    <article class="poster sube">
+      <span class="poster__pre">Terraza Condesa presenta</span>
+      <h3>Tu noche<span>en SLP</span></h3>
+      <span class="poster__en">San Luis Potosí, S.L.P.</span>
+      <dl>
+        <dt>Lugar</dt><dd class="pendiente">Dirección por confirmar</dd>
+        <dt>Horario</dt><dd class="pendiente">Por confirmar</dd>
+        <dt>Informes</dt><dd class="pendiente">Teléfono por confirmar</dd>
+      </dl>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Terraza%20Condesa%20San%20Luis%20Potos%C3%AD" target="_blank" rel="noopener">Cómo llegar →</a>
+      <div class="poster__codigo" aria-hidden="true"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ GALERÍA: fotomatón ============ -->
+<!-- Para cambiar una foto: súbela a assets/fotos/ y cambia el src en la tira -->
+<section class="galeria" id="galeria">
+  <div class="wrap galeria__grid">
+    <div class="galeria__txt sube">
+      <span class="etiqueta">Galería</span>
+      <h2 class="titulo">Sonríe,<br>ya salió</h2>
+      <p>La terraza, la pista y las noches que se alargan, en dos tiras de fotomatón.</p>
+    </div>
+    <div class="tiras sube">
+      <figure class="tira">
+        <img src="assets/fotos/cabina.jpg" width="1400" height="934" alt="La terraza con luces láser" loading="lazy">
+        <img src="assets/fotos/pista.jpg" width="1200" height="800" alt="La pista" loading="lazy">
+        <img src="assets/fotos/bengalas.jpg" width="1200" height="800" alt="Celebración con bengalas" loading="lazy">
+        <figcaption>Terraza Condesa</figcaption>
+      </figure>
+      <figure class="tira">
+        <img src="assets/fotos/barra.jpg" width="1200" height="960" alt="La barra con el letrero de neón" loading="lazy">
+        <img src="assets/fotos/botella.jpg" width="1200" height="800" alt="Servicio de botella" loading="lazy">
+        <img src="assets/fotos/letrero-condesa.jpg" width="1800" height="1200" alt="Letrero de neón de Condesa" loading="lazy">
+        <figcaption>San Luis Potosí</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVA: lista de invitados ============ -->
+<!-- El botón arma un mensaje de WhatsApp con la ocasión, las personas y la fecha. El número está en la variable WHATSAPP del <script>. -->
+<section class="reserva" id="reserva">
+  <div class="wrap reserva__grid">
+    <div class="reserva__txt sube">
+      <span class="etiqueta">Reservaciones</span>
+      <h2 class="titulo">Te ponemos<br>en la <span class="neon neon--rojo">lista</span></h2>
+      <p>Dinos qué celebras, cuántos vienen y qué día. Se abre WhatsApp con el mensaje listo para apartar tu mesa.</p>
+    </div>
+    <form class="lista sube" id="plan" onsubmit="return false">
+      <div class="lista__tit"><b>Lista de invitados</b><span>Terraza Condesa</span></div>
+      <fieldset>
+        <legend>¿Qué celebras?</legend>
+        <div class="ocasiones" id="ocasiones">
+          <button type="button" aria-pressed="true">Cumpleaños</button>
+          <button type="button" aria-pressed="false">Despedida</button>
+          <button type="button" aria-pressed="false">Aniversario</button>
+          <button type="button" aria-pressed="false">Con amigos</button>
+          <button type="button" aria-pressed="false">Solo porque sí</button>
+        </div>
+      </fieldset>
+      <div class="lista__fila">
+        <div>
+          <label id="personasLbl">Personas</label>
+          <div class="contador" role="group" aria-labelledby="personasLbl">
+            <button type="button" id="menos" aria-label="Menos personas">−</button>
+            <output id="personas" aria-live="polite">4</output>
+            <button type="button" id="mas" aria-label="Más personas">+</button>
+          </div>
+        </div>
+        <div>
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha">
+        </div>
+      </div>
+      <!-- TODO: número de WhatsApp real (también en la variable WHATSAPP de abajo) -->
+      <a class="btn" id="planBtn" href="https://wa.me/524440000000" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.59-5.95C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.41c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.8c1.68 1 3.27 1.59 5.39 1.59 5.45 0 9.9-4.43 9.9-9.89A9.86 9.86 0 0012.06 2 9.88 9.88 0 002.16 11.9c0 2.22.65 3.88 1.74 5.62l-.99 3.62 3.75-.94zm11.39-5.46c-.07-.12-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.18-1.41z"/></svg>
+        Ponme en la lista
+      </a>
+      <p class="lista__nota">Se abre WhatsApp con tu mensaje; solo dale enviar.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__in">
+      <img src="assets/logo.png" width="248" height="98" alt="Terraza Condesa">
+      <nav class="foot__links" aria-label="Secciones">
+        <a href="#nosotros">La noche</a><a href="#barra">La barra</a><a href="#ubicacion">Ubicación</a><a href="#galeria">Galería</a><a href="#reserva">Reservar</a>
+        <!-- TODO: agrega aquí Instagram / Facebook cuando tengas las cuentas -->
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>© <span id="year"></span> Terraza Condesa · San Luis Potosí</span>
+      <span>Operadora de Restaurantes ENDE, S.A.P.I. de C.V.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  // TODO: número de WhatsApp para reservaciones (52 + 10 dígitos, sin espacios)
+  var WHATSAPP = "524440000000";
+
+  document.documentElement.classList.add("js");
+  var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+
+  // menú del celular
+  var burger = document.getElementById("navBurger"), links = document.getElementById("navLinks");
+  burger.addEventListener("click", function () {
+    var abrir = links.getAttribute("data-open") !== "true";
+    links.setAttribute("data-open", String(abrir));
+    burger.setAttribute("aria-expanded", String(abrir));
+    burger.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+  });
+  links.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { links.setAttribute("data-open", "false"); burger.setAttribute("aria-expanded", "false"); }
+  });
+
+  // letrero de neón: se enciende letra por letra
+  var letrero = document.getElementById("letrero");
+  letrero.querySelectorAll("i").forEach(function (l, k) { l.style.setProperty("--d", (0.35 + k * 0.12) + "s"); });
+  requestAnimationFrame(function () { letrero.classList.add("prendido"); });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var letras = Array.prototype.slice.call(letrero.querySelectorAll("i:not(.falla)"));
+    // se apaga y vuelve a encender letra por letra cada 5.5 s
+    setInterval(function () {
+      if (document.hidden) return;
+      letrero.classList.remove("prendido"); void letrero.offsetWidth; letrero.classList.add("prendido");
+    }, 5500);
+    // entre una vuelta y otra, alguna letra hace chispa
+    setInterval(function () {
+      if (document.hidden) return;
+      var l = letras[Math.floor(Math.random() * letras.length)];
+      l.classList.add("chispa");
+      setTimeout(function () { l.classList.remove("chispa"); }, 90);
+      setTimeout(function () { l.classList.add("chispa"); }, 170);
+      setTimeout(function () { l.classList.remove("chispa"); }, 240);
+    }, 1600);
+  }
+
+  // aparición suave al bajar
+  var subes = document.querySelectorAll(".sube");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visto"); io.unobserve(en.target); } });
+    }, { threshold: .1 });
+    subes.forEach(function (el) { io.observe(el); });
+  } else { subes.forEach(function (el) { el.classList.add("visto"); }); }
+
+  // setlist: la foto sigue al cursor (solo computadora)
+  var flot = document.getElementById("flotante"), fImg = flot.querySelector("img");
+  if (window.matchMedia("(hover: hover) and (min-width: 861px)").matches) {
+    document.querySelectorAll(".track").forEach(function (t) {
+      t.addEventListener("mouseenter", function () { fImg.src = t.dataset.foto; flot.classList.add("ver"); });
+      t.addEventListener("mouseleave", function () { flot.classList.remove("ver"); });
+      t.addEventListener("mousemove", function (e) { flot.style.left = (e.clientX + 170) + "px"; flot.style.top = e.clientY + "px"; });
+    });
+  }
+
+  // lista de invitados → mensaje de WhatsApp
+  var ocas = document.querySelectorAll("#ocasiones button"), out = document.getElementById("personas"),
+      fecha = document.getElementById("fecha"), btn = document.getElementById("planBtn"), n = 4;
+  var hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  fecha.min = hoy.toISOString().slice(0, 10);
+  function armar() {
+    var o = document.querySelector('#ocasiones button[aria-pressed="true"]');
+    var txt = "Hola, quiero reservar en Terraza Condesa.\nOcasión: " + (o ? o.textContent : "") + "\nPersonas: " + n;
+    if (fecha.value) { var p = fecha.value.split("-"); txt += "\nFecha: " + p[2] + "/" + p[1] + "/" + p[0]; }
+    btn.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt);
+  }
+  ocas.forEach(function (b) {
+    b.addEventListener("click", function () {
+      ocas.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      armar();
+    });
+  });
+  document.getElementById("menos").addEventListener("click", function () { n = Math.max(1, n - 1); out.textContent = n; armar(); });
+  document.getElementById("mas").addEventListener("click", function () { n = Math.min(50, n + 1); out.textContent = n; armar(); });
+  fecha.addEventListener("change", armar);
+  armar();
+})();
+</script>
+</body>
+</html>
